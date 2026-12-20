@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Our doctors</h1><p>Register as a patient and book a slot online in under a minute.</p>
+<div class="grid">{% for d in doctors %}<div class="card"><b>{{ d.name }}</b><br>{{ d.specialization }}<br><small>{{ d.dept }} · ₹{{ d.fee }}</small>
+{% if current_user and current_user.role=='patient' %}<br><a class="btn sm" href="{{ url_for('book', doctor_id=d.id) }}">Book</a>{% endif %}</div>{% endfor %}</div>
+{% endblock %}

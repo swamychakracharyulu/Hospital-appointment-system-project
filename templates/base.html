@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}CityCare Hospital{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav><a class="brand" href="{{ url_for('index') }}">+ CityCare Hospital</a>
+{% if current_user %}
+  {% if current_user.role=='patient' %}<a href="{{ url_for('book') }}">Book</a><a href="{{ url_for('my_appointments') }}">My appointments</a>{% endif %}
+  {% if current_user.role=='doctor' %}<a href="{{ url_for('doctor_dashboard') }}">Schedule</a>{% endif %}
+  {% if current_user.role=='admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+  <span>{{ current_user.name }}</span>
+  <form class="inline" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button>Logout</button></form>
+{% else %}<a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a>{% endif %}
+</nav><main>
+{% for cat,msg in get_flashed_messages(with_categories=true) %}<div class="flash {{cat}}">{{ msg }}</div>{% endfor %}
+{% block content %}{% endblock %}</main></body></html>

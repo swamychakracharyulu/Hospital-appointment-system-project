@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2>Schedule for {{ day }}</h2>
+<form method="get" class="card"><label>Date</label><input type="date" name="date" value="{{day}}"><button class="btn">View</button></form>
+<table><tr><th>Time</th><th>Patient</th><th>Phone</th><th>Reason</th><th>Status</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.slot}}</td><td>{{r.patient}}</td><td>{{r.phone or '-'}}</td><td>{{r.reason or '-'}}</td><td><span class="tag {{r.status}}">{{r.status}}</span></td>
+<td>{% if r.status=='booked' %}<form class="inline" method="post" action="{{ url_for('complete', aid=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn sm">Complete</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No appointments.</td></tr>{% endfor %}</table>{% endblock %}

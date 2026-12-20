@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}<div class="card"><h2>Book an appointment</h2>
+<form method="get"><label>Doctor</label><select name="doctor_id" required>
+<option value="">Select…</option>{% for d in doctors %}<option value="{{d.id}}" {{'selected' if d.id==sel_doc}}>{{d.name}} – {{d.specialization}} ({{d.dept}})</option>{% endfor %}</select>
+<label>Date</label><input type="date" name="date" min="{{min_date}}" max="{{max_date}}" value="{{sel_date}}" required>
+<button class="btn">Show free slots</button></form></div>
+{% if sel_doc and sel_date %}<div class="card"><h3>Available slots on {{ sel_date }}</h3>
+{% if slots %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<input type="hidden" name="doctor_id" value="{{sel_doc}}"><input type="hidden" name="date" value="{{sel_date}}">
+<div class="slots">{% for s in slots %}<label><input type="radio" name="slot" value="{{s}}" required>{{s}}</label>{% endfor %}</div>
+<label>Reason for visit</label><textarea name="reason" rows="2" maxlength="300"></textarea><button class="btn">Confirm booking</button></form>
+{% else %}<p>No free slots on this day. Try another date.</p>{% endif %}</div>{% endif %}{% endblock %}

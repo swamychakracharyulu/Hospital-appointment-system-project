@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: hospital-appointment-system
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/hospital.db
+    # SQLite needs a persistent disk (paid plan). Without it, data resets on every deploy.
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2>My appointments</h2>
+<table><tr><th>Date</th><th>Time</th><th>Doctor</th><th>Status</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.date}}</td><td>{{r.slot}}</td><td>{{r.doctor}}<br><small>{{r.specialization}}</small></td><td><span class="tag {{r.status}}">{{r.status}}</span></td>
+<td>{% if r.status=='booked' %}<form class="inline" method="post" action="{{ url_for('cancel', aid=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn sm red">Cancel</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">No appointments yet. <a href="{{ url_for('book') }}">Book one</a>.</td></tr>{% endfor %}</table>{% endblock %}
