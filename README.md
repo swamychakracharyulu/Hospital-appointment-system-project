@@ -3,8 +3,8 @@
 A simple and user-friendly web application that allows patients to book
 doctor appointments online without waiting in long queues at hospitals.
 
- **Live Demo:** https://hospital-appointment-system-project-zlhv.onrender.com
-
+ **Live Demo:**  
+https://hospital-appointment-system-project-2.onrender.com
 
  Features
 
